@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentiment Analyzer — HuggingFace Transformers</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">HuggingFace Transformers.js</div>
+      <h1>Sentiment <span class="accent">Analyzer</span></h1>
+      <p class="subtitle">Model runs <strong>locally in your browser</strong> via WebAssembly — no API key, no server</p>
+      <p id="model-status" class="model-status">⏳ Initializing…</p>
+    </header>
+
+    <main>
+      <section class="input-section">
+        <textarea
+          id="input-text"
+          placeholder="Enter text to analyze… e.g. 'I absolutely loved the new movie, it was fantastic!'"
+          rows="5"
+        ></textarea>
+
+        <div class="example-btns">
+          <span class="label">Try an example:</span>
+          <button class="example-btn" data-type="positive">😊 Positive</button>
+          <button class="example-btn" data-type="negative">😞 Negative</button>
+          <button class="example-btn" data-type="mixed">🤔 Mixed</button>
+        </div>
+
+        <button id="analyze-btn" class="primary-btn" disabled>
+          <span class="btn-text">Analyze Sentiment</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </section>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <span id="loading-msg">Analyzing…</span>
+      </div>
+
+      <div id="error" class="error hidden"></div>
+
+      <section id="result-area" class="result-area hidden">
+        <div class="result-card">
+          <div class="result-header">
+            <span id="result-emoji" class="result-emoji">😐</span>
+            <div>
+              <p id="result-label" class="result-label">—</p>
+              <div class="confidence-row">
+                <div class="conf-track">
+                  <div id="conf-bar" class="conf-bar"></div>
+                </div>
+                <span id="conf-pct" class="conf-pct">0%</span>
+              </div>
+              <p class="conf-meta">confidence score</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="breakdown-card">
+          <p class="breakdown-title">Analysis Breakdown</p>
+          <div id="breakdown-content"></div>
+        </div>
+      </section>
+
+      <section id="history-section" class="history-section hidden">
+        <p class="history-title">Recent Analyses</p>
+        <div id="history-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
